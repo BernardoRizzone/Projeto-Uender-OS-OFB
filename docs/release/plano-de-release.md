@@ -1,0 +1,61 @@
+# Plano de release — OS_OFB_CEUB v1.0.0
+
+Base: Ficha 8 (Caderno de Dinâmicas) e Sommerville (2018), cap. 25 — Gerenciamento de configuração (25.4, lançamentos) e cap. 9 — Evolução de software.
+
+## Estado atual (02/12/2026)
+Sem tags nem releases. 5 commits em `master`, PR #1 e #4 mesclados. O que está no Git hoje é a base mais troca de senha, 9 testes e o workflow.
+
+## Pré-requisitos (checklist de release)
+- [ ] PR com `.gitignore`, `.env.example`, workflow com cobertura e `tests/test_workflow.py` mesclado
+- [ ] `os_ofb.db`, `__pycache__/` e `.coverage` removidos do Git (`git rm -r --cached`)
+- [ ] Actions verde na última alteração de `master`, com cobertura ≥ 70%
+- [ ] README testado em clone limpo (registrar no `handover.md`)
+- [ ] Kit A01–A12 e Fichas versionados em `docs/`
+- [ ] Defeitos conhecidos registrados como issues
+
+## Passos de publicação
+```bash
+git checkout master && git pull
+python -m venv .venv && source .venv/bin/activate   # Windows: .\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python -m pytest --cov=app --cov=models --cov=forms --cov=config --cov-fail-under=70
+git tag -a v1.0.0 -m "OS_OFB_CEUB v1.0.0"
+git push origin v1.0.0
+```
+No GitHub: **Releases → Draft a new release → tag v1.0.0** e colar as notas abaixo.
+
+## Notas de versão (modelo)
+**v1.0.0 — OS_OFB_CEUB**
+- Autenticação com hash de senha, sessão HttpOnly/SameSite, CSRF e limite de tentativas de login.
+- Autorização por perfil (admin, gestor, fiscais técnico/requisitante/administrativo, contratada).
+- Cadastro de contratos e OS/OFB; workflow de 12 estados com ciclo de correção e evidência obrigatória.
+- Trilha de auditoria, painel, pesquisa e relatório CSV.
+- Troca de senha do usuário (PR #1).
+- Testes pytest e integração contínua no GitHub Actions; cobertura mínima de 70% (ADR-004).
+- **Limitações conhecidas:** SQLite; servidor de desenvolvimento do Flask; `SECRET_KEY` padrão e senhas de demonstração (defina `SECRET_KEY` fora da demo); sem glosa/sanção automática.
+
+## Configuração e segredos
+| Variável | Uso | Padrão |
+| :--- | :--- | :--- |
+| `SECRET_KEY` | Assinatura de sessão e CSRF | valor de desenvolvimento (trocar) |
+| `DATABASE_URL` | Banco SQLAlchemy | `sqlite:///os_ofb.db` na pasta do projeto |
+| `COOKIE_SECURE` | `1` para cookie só em HTTPS | `0` |
+
+## Banco e dados iniciais
+`seed()` roda ao importar `app.py`: cria as tabelas, 6 usuários de demonstração e o contrato `CT-001/2026` se não existirem. Em release limpa, o banco nasce no primeiro `python app.py`.
+
+## Log e saúde
+- Negócio: tabela `AuditLog` (tela `/audit`, perfis admin e gestor).
+- Aplicação: ainda não há log nem `/health` (item C da Ficha 7).
+
+## Rollback e recuperação
+1. Parar a aplicação.
+2. Copiar `os_ofb.db` para `os_ofb.db.bak` antes de qualquer atualização.
+3. Voltar o código: `git checkout v<versão anterior>`.
+4. Se o esquema mudou, restaurar `os_ofb.db.bak` (não há migrações automáticas).
+
+## Critério para declarar a release disponível
+Tag publicada, Release com notas, Actions verde, cobertura medida, README seguido por outra pessoa em clone limpo sem apoio oral.
+
+## Responsável
+Bernardo Rizzone Sousa Vale de Araujo.
