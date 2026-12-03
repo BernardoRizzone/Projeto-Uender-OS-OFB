@@ -31,6 +31,7 @@ No GitHub: **Releases → Draft a new release → tag v1.0.0** e colar as notas 
 - Cadastro de contratos e OS/OFB; workflow de 12 estados com ciclo de correção e evidência obrigatória.
 - Trilha de auditoria, painel, pesquisa e relatório CSV.
 - Troca de senha do usuário (PR #1).
+- Rota `/health` para verificar a aplicação e o banco.
 - Testes pytest e integração contínua no GitHub Actions; cobertura mínima de 70% (ADR-004).
 - **Limitações conhecidas:** SQLite; servidor de desenvolvimento do Flask; `SECRET_KEY` padrão e senhas de demonstração (defina `SECRET_KEY` fora da demo); sem glosa/sanção automática.
 
@@ -46,7 +47,8 @@ No GitHub: **Releases → Draft a new release → tag v1.0.0** e colar as notas 
 
 ## Log e saúde
 - Negócio: tabela `AuditLog` (tela `/audit`, perfis admin e gestor).
-- Aplicação: ainda não há log nem `/health` (item C da Ficha 7).
+- Verificação de saúde: `GET /health` (sem login) responde 200 com `{"status":"ok","database":"ok"}`; responde 503 se o banco falhar. Use após subir o sistema.
+- Log de aplicação: ainda não existe (fica para uma próxima versão).
 
 ## Rollback e recuperação
 1. Parar a aplicação.

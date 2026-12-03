@@ -25,7 +25,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Acesse `http://127.0.0.1:5000`. Na primeira execução o banco `os_ofb.db` é criado com 6 usuários de demonstração e o contrato `CT-001/2026`.
+Acesse `http://127.0.0.1:5000`. Para verificar se está no ar, abra `http://127.0.0.1:5000/health`. Na primeira execução o banco `os_ofb.db` é criado com 6 usuários de demonstração e o contrato `CT-001/2026`.
 
 | Usuário | Perfil |
 | :--- | :--- |

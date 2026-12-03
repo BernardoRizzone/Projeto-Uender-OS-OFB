@@ -124,6 +124,7 @@ O perfil `admin` pode executar todas as transições.
 | Registrar nota fiscal | x | | | | | x |
 | Comprovar regularidades e registrar pagamento | x | | | | x | |
 | Consultar trilha de auditoria | x | x | | | | |
+| Verificar saúde da aplicação (`/health`, sem login) | x | x | x | x | x | x |
 
 ## 5. Protótipo
 
