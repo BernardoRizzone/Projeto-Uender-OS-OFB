@@ -23,7 +23,7 @@ Referência: SOMMERVILLE (2018), cap. 4 — Engenharia de requisitos (requisitos
 | RF-13 | Como gestor, quero consultar a trilha de auditoria | Admin e gestor veem as últimas 200 ações com autor, entidade e IP | S | — | Implementado; sem teste |
 | RF-14 | Como usuário, quero pesquisar OS por número, descrição ou status | Filtro devolve só as OS que casam com o termo e o status | S | — | Implementado; sem teste |
 | RF-15 | Como usuário, quero um painel com OS por status e valor total | Contagem por status e soma coerentes com a base | C | — | Implementado; sem teste |
-| RF-16 | Como operador, quero verificar se a aplicação está saudável | `/health` responde 200 com JSON de status | C | — | **Não implementado** (item 6 da Ficha 7) |
+| RF-16 | Como operador, quero verificar se a aplicação está saudável | `/health`, sem login, responde 200 com `{"status":"ok","database":"ok"}`; se o banco falhar, responde 503 | C | `test_health.py` | Implementado e testado (evolução do Ciclo 2) |
 | RF-17 | Como gestor, quero que a glosa/sanção seja calculada automaticamente | — | W | — | Fora do escopo desta entrega |
 
 ## Requisitos não funcionais

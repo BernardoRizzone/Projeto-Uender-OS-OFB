@@ -25,6 +25,8 @@ python -m venv .venv && source .venv/bin/activate     # Windows: .\.venv\Scripts
 pip install -r requirements.txt
 python app.py        # http://127.0.0.1:5000
 ```
+Verificação rápida: abra `http://127.0.0.1:5000/health`; deve mostrar `{"database":"ok","status":"ok"}`.
+
 Usuários de demonstração: `admin`, `gestor`, `fiscaltec`, `fiscalreq`, `fiscaladm`, `contratada` (senhas no `seed()`, só para demonstração).
 
 ## Rodar os testes
@@ -38,7 +40,7 @@ python -m pytest --cov=app --cov=models --cov=forms --cov=config --cov-report=te
 - **Nova decisão estrutural:** novo ADR em `docs/adr/`.
 
 ## Dívidas e riscos conhecidos
-Regra de negócio dentro de `app.py`; SQLite; `SECRET_KEY` padrão; `admin` em todas as transições; limite de tentativas de login guardado em memória (reinicia com o processo); sem log de aplicação nem `/health`.
+Regra de negócio dentro de `app.py`; SQLite; `SECRET_KEY` padrão; `admin` em todas as transições; limite de tentativas de login guardado em memória (reinicia com o processo); sem log de aplicação (a rota `/health` existe).
 
 ## Teste de retomada (preencher)
 | Item | Resultado |

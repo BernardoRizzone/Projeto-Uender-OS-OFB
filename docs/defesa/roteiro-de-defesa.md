@@ -30,7 +30,7 @@ Exemplo: `test_senha_nao_fica_em_texto_puro` protege RF-01 (senha nunca em texto
 O modelo de dados e o workflow como tabela (`models.py`, `TRANSITIONS`): dados de produção dependem de nomes de estado e colunas. O banco em si é fácil de trocar pela `DATABASE_URL`, porque o ORM isola o SQL (ADR-001). Sommerville, cap. 6.
 
 **3. Que evidência mostra que a aplicação está operável agora?**
-README testado em clone limpo, `python app.py` sobe em `127.0.0.1:5000`, login com os usuários de demonstração e o roteiro de 7 passos; Actions verde. *Antes de defender, execute isso e anote o resultado no `handover.md`.*
+README testado em clone limpo, `python app.py` sobe em `127.0.0.1:5000`, a rota `/health` responde `ok` (RF-16), login com os usuários de demonstração e o roteiro de 7 passos; Actions verde. *Antes de defender, execute isso e anote o resultado no `handover.md`.*
 
 **4. O que acontece se a implantação falhar no meio do processo?**
 Não há deploy automatizado: a aplicação roda do clone. Se a atualização falhar, volto ao código da tag anterior (`git checkout v<anterior>`) e restauro o `os_ofb.db.bak` copiado antes (plano de release, seção Rollback). Risco registrado como R1 (contingência: clone ensaiado e vídeo reserva). Sommerville, cap. 25.
@@ -60,6 +60,7 @@ Pelo pipeline: a suíte roda em cada push e PR, com cobertura mínima de 70% (AD
 README, `docs/release/handover.md` (mapa do repositório, como subir, como testar, onde mexer, dívidas), `docs/adr/`, `docs/projeto/modelagem.md` e o Kit de gestão.
 
 ## Perguntas prováveis além das 12
+- **"Qual foi a evolução do OS/OFB?"** Troca de senha pelo usuário (PR #1, `/change-password`, RF-04) e a verificação de saúde `/health` (RF-16, `tests/test_health.py`), ambas por branch e pull request com o pipeline verde; mais a prova do ciclo de correção e da autorização por perfil com testes (RF-08 e RF-09). Fundamentação: Sommerville, cap. 9 (evolução de software).
 - **"Por que o pipeline não mede cobertura se o README diz 70%?"** Porque a medição foi feita localmente; o ADR-004 corrige isso. Admita a lacuna e mostre a ação.
 - **"Por que há `.db` e `.pyc` no Git?"** Ausência de `.gitignore` desde o commit inicial; ação no A (higiene do repositório) e lição no A12.
 - **"Seu projeto é individual: como entende o RACI?"** Papéis acumulados (GP, Dev, QA); a matriz mostra qual papel responde (A) por cada entrega.

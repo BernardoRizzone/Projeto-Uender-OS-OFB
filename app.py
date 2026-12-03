@@ -5,7 +5,7 @@ from decimal import Decimal
 from flask import Flask, render_template, redirect, url_for, flash, request, abort, Response
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
 from flask_wtf.csrf import CSRFProtect
-from sqlalchemy import or_, func
+from sqlalchemy import or_, func, text
 from config import Config
 from models import db, User, Contract, ServiceOrder, WorkflowEvent, AuditLog
 # --- MODIFICACAO 1: IMPORTADO ChangePasswordForm ---
@@ -152,6 +152,15 @@ def change_password():
             flash('Senha alterada com sucesso!', 'success')
             return redirect(url_for('dashboard'))
     return render_template('form.html', form=f, title='Trocar Senha')
+
+# --- EVOLUCAO (Ciclo 2): VERIFICACAO DE SAUDE (RF-16) ---
+@app.route('/health')
+def health():
+    try:
+        db.session.execute(text('SELECT 1'))
+        return {'status': 'ok', 'database': 'ok'}, 200
+    except Exception:
+        return {'status': 'erro', 'database': 'indisponivel'}, 503
 
 @app.errorhandler(403)
 def e403(e): return render_template('error.html',code=403,msg='Acesso não autorizado para este perfil.'),403

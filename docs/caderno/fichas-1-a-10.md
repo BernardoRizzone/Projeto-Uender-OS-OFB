@@ -84,7 +84,7 @@ Escala: 0 = não consigo explicar; 1 = explico com ajuda; 2 = aplico no projeto;
 | **Pipeline executado a cada push** | [x] | [ ] | [ ] | `testes.yml` em push e PR para `main`/`master` |
 | **Configuração separada do código** | [ ] | [x] | [ ] | `config.py` lê variáveis de ambiente, mas `SECRET_KEY` tem valor padrão e as senhas de seed estão em `app.py`; não há `.env.example` |
 | **Release identificável e rastreável** | [ ] | [ ] | [x] | Nenhuma tag nem release no repositório |
-| **Log e verificação de saúde** | [ ] | [x] | [ ] | `AuditLog` registra ações de negócio; não há log de aplicação nem rota `/health` |
+| **Log e verificação de saúde** | [ ] | [x] | [ ] | `AuditLog` registra ações de negócio e a rota `/health` verifica aplicação e banco (RF-16, `tests/test_health.py`); ainda não há log de aplicação |
 | **Plano de manutenção e handover** | [ ] | [x] | [ ] | `docs/release/handover.md` escrito nesta entrega; ainda não testado por outra pessoa |
 
 * **Risco de sustentação mais crítico:** não existir release rastreável, com banco e artefatos gerados misturados ao código, de modo que outra pessoa não reproduz o estado entregue.
@@ -133,7 +133,7 @@ Texto completo em [`docs/adr/ADR-002-workflow-e-rbac-por-tabela-de-transicoes.md
 | **3** | Medir cobertura no pipeline com mínimo de 70% (ADR-004) | M | Pipeline falha abaixo do limite | Execução do Actions com tabela de cobertura |
 | **4** | Release v1.0.0 com notas de versão | M | Tag publicada com suíte verde | Tag e GitHub Release |
 | **5** | `.gitignore`, `.env.example` e retirar artefatos gerados do Git | S | Clone limpo sobe só com o README | Teste de retomada (handover) |
-| **6** | Rota `/health` e log de aplicação | C | Retorna 200 e JSON de status | Teste simples |
+| **6** | Rota `/health` (evolução leve do Ciclo 2; log de aplicação fica para depois) | C | Responde 200 com JSON de status e 503 se o banco falhar | `tests/test_health.py` verde no pipeline |
 | **7** | Cálculo automático de glosa/sanção | W | Fora desta entrega | — |
 
 * **Recorte da Iteração 1:** documentação de jornada e planejamento (kit A01–A12, fichas, ADRs, modelagem).
@@ -153,7 +153,7 @@ Texto completo em [`docs/adr/ADR-002-workflow-e-rbac-por-tabela-de-transicoes.md
 | **Configurações e segredos** | `SECRET_KEY`, `DATABASE_URL`, `COOKIE_SECURE` por variável de ambiente; senhas de demonstração no seed | Bernardo | `config.py`, `.env.example` |
 | **Banco e dados iniciais** | `seed()` cria tabelas, 6 usuários e o contrato CT-001/2026 se o banco estiver vazio | Bernardo | `app.py` |
 | **Pipeline de implantação** | Não existe; só CI de testes (fora do escopo) | Bernardo | `.github/workflows/testes.yml` |
-| **Log e verificação de saúde** | `AuditLog` (negócio); `/health` proposto (item 6 da Ficha 7) | Bernardo | `models.py` |
+| **Log e verificação de saúde** | `AuditLog` (negócio); rota `/health` (item 6 da Ficha 7) | Bernardo | `models.py`, `app.py` |
 | **Rollback e recuperação** | `git checkout v<anterior>` e restaurar a cópia do arquivo `.db` | Bernardo | `docs/release/plano-de-release.md` |
 
 * **Riscos conhecidos:** `SECRET_KEY` padrão; senhas de seed publicadas; SQLite sem concorrência; versão de Python do pipeline (3.10) diferente da local.
