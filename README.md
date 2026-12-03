@@ -84,6 +84,7 @@ Baixe em https://sqlitebrowser.org/dl/ , abra `os_ofb.db`, aba *Browse Data*, ta
 - [Fichas 1 a 10](docs/caderno/fichas-1-a-10.md)
 - [Plano de release](docs/release/plano-de-release.md) e [roteiro de retomada](docs/release/handover.md)
 - [Roteiro de defesa](docs/defesa/roteiro-de-defesa.md)
+- [Quadro Kanban (GitHub Projects)](https://github.com/users/BernardoRizzone/projects/1)
 
 ## Segurança demonstrada
 - Senhas com hash Werkzeug, sessões HttpOnly/SameSite, CSRF em formulários, autorização por perfil no servidor, limite simples de tentativas de login, validação de entrada, ORM contra injeção SQL e cabeçalhos CSP/X-Frame-Options.

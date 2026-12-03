@@ -21,7 +21,7 @@ Referências: SOMMERVILLE, Ian. *Engenharia de software*. 10. ed. São Paulo: Pe
 | :--- | :--- | :--- | :--- |
 | **U1 Visão geral** | Atributos de qualidade (Sommerville, cap. 1): segurança, manutenibilidade, auditabilidade | `README.md`, seção "Segurança demonstrada": hash de senha, CSRF, RBAC no servidor, CSP; tabela `AuditLog` em `models.py` | Declarar por escrito qual atributo o sistema promete (auditabilidade e segurança) e como se mede |
 | **U2 Modelos de processo** | Processo dirigido por plano, ágil ou híbrido (Sommerville, cap. 2 e 3) | Fluxo de negócio em `TRANSITIONS` (`app.py`); processo de desenvolvimento por branch + PR (`feature/trocar-senha`, PR #1 e #4) | BPMN do fluxo no Bizagi (base pronta em `docs/projeto/modelagem.md`, seção 3); justificar o modelo híbrido no plano (`docs/gestao/plano-simplificado.md`) |
-| **U3 Requisitos** | Requisitos funcionais e não funcionais; MoSCoW (Sommerville, cap. 4) | Roteiro de demonstração em 7 passos no `README.md`; validações em `forms.py`; matriz de rastreabilidade (Ficha 3) | Requisitos, histórias com critérios de aceitação e MoSCoW em `docs/projeto/requisitos.md`; backlog priorizado na Ficha 7; falta o mapa no Miro e o quadro no Trello |
+| **U3 Requisitos** | Requisitos funcionais e não funcionais; MoSCoW (Sommerville, cap. 4) | Roteiro de demonstração em 7 passos no `README.md`; validações em `forms.py`; matriz de rastreabilidade (Ficha 3) | Requisitos, histórias com critérios de aceitação e MoSCoW em `docs/projeto/requisitos.md`; backlog priorizado na Ficha 7; quadro Kanban no GitHub Projects (https://github.com/users/BernardoRizzone/projects/1); falta o mapa no Miro |
 | **U4 Projeto do sistema** | Arquitetura em camadas e modelo de dados (Sommerville, cap. 5 e 6) | `app.py`, `models.py` (5 entidades), `forms.py`, `config.py`, `templates/`; `docs/projeto/modelagem.md`; ADR-001 e ADR-002 | UML e protótipo no Miro; regra de negócio ainda dentro de `app.py` |
 | **U5 Implementação** | Ambiente reproduzível e versionamento (Sommerville, cap. 7 e 25) | `requirements.txt` com versões fixas; instruções PowerShell e WSL no README; commits `db89d6b`, `1f5545b`, `eca18e0`; PR #1 e #4 | Sem `.gitignore` (há `.pyc`, `.db` e `.coverage` no Git); commits grandes; falta `.env.example` |
 | **U6 Teste do sistema** | Teste de desenvolvimento e de release (Sommerville, cap. 8) | 9 testes em `tests/` (`test_app.py` 3, `test_regras.py` 1, `test_rotas.py` 5); `.github/workflows/testes.yml` | Cobertura de 70% está no README, não no pipeline; workflow e autorização sem teste |
@@ -205,7 +205,7 @@ Texto completo em [`docs/adr/ADR-002-workflow-e-rbac-por-tabela-de-transicoes.md
 
 * **Próxima ação da equipe:** versionar `docs/`, `.gitignore`, `.env.example`, workflow com cobertura e `tests/test_workflow.py` em um PR; confirmar pipeline verde; criar a tag `v1.0.0`.
 * **Responsável:** Bernardo.
-* **Prazo:** conforme A04 (release em 11/12/2026; defesa em 14/12/2026, ajustar à data pactuada).
+* **Prazo:** conforme A04 (repositório pronto até 07/12/2026; defesa em 14/12/2026 às 08h).
 * **Link do repositório:** https://github.com/BernardoRizzone/Projeto-Uender-OS-OFB
 
 ---
