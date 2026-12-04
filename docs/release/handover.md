@@ -42,11 +42,18 @@ python -m pytest --cov=app --cov=models --cov=forms --cov=config --cov-report=te
 ## Dívidas e riscos conhecidos
 Regra de negócio dentro de `app.py`; SQLite; `SECRET_KEY` padrão; `admin` em todas as transições; limite de tentativas de login guardado em memória (reinicia com o processo); sem log de aplicação (a rota `/health` existe).
 
-## Teste de retomada (preencher)
+## Teste de retomada
+Teste feito pelo próprio autor, em clone limpo, seguindo apenas o `README.md` e este roteiro. **Limitação:** não houve colega disponível, então a retomada por uma terceira pessoa não foi realizada; um teste por outra pessoa continua recomendado.
+
 | Item | Resultado |
 | :--- | :--- |
-| Quem executou (não pode ser o autor) | |
-| Data | |
-| Sistema subiu só com este roteiro? | |
-| Testes passaram? | |
-| Dúvidas que exigiram apoio oral | |
+| Quem executou | Bernardo (autor; sem terceiro disponível) |
+| Data | 04/12/2026 |
+| Ambiente | Windows, PowerShell, Python 3.10+ |
+| Procedimento | `git clone` em pasta nova → `python -m venv .venv` → ativar → `python -m pip install -r requirements.txt` → `python -m pytest` → `python app.py` |
+| Sistema subiu só com este roteiro? | Sim |
+| Tempo total (clone até o sistema no ar) | 5 min 38 s |
+| `/health` | Respondeu `{"database":"ok","status":"ok"}` |
+| Testes passaram? | Sim, 17 testes |
+| Dúvidas que exigiram apoio oral | Nenhuma |
+| Problemas encontrados | Nenhum |
