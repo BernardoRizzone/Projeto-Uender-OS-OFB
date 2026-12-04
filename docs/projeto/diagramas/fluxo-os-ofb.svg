@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2550" height="670" viewBox="0 0 2550 670" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect width="2550" height="670" fill="#fff"/>
+<rect x="40" y="40" width="2490" height="600" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="55.0" y="340.0" transform="rotate(-90 55.0 340.0)" text-anchor="middle" font-size="15" font-weight="bold">Fluxo da OS/OFB</text>
+<text x="40" y="26" font-size="17" font-weight="bold">BPMN — Processo de recebimento, faturamento e pagamento da OS/OFB (derivado de TRANSITIONS em app.py)</text>
+<rect x="70" y="40" width="2460" height="150" fill="#f6f8fb" stroke="#222"/>
+<text x="82.5" y="115" transform="rotate(-90 82.5 115)" text-anchor="middle" font-size="12" font-weight="bold">Gestor do</text>
+<text x="97.5" y="115" transform="rotate(-90 97.5 115)" text-anchor="middle" font-size="12" font-weight="bold">contrato</text>
+<rect x="70" y="190" width="2460" height="150" fill="#ffffff" stroke="#222"/>
+<text x="90.0" y="265" transform="rotate(-90 90.0 265)" text-anchor="middle" font-size="12" font-weight="bold">Contratada</text>
+<rect x="70" y="340" width="2460" height="150" fill="#f6f8fb" stroke="#222"/>
+<text x="82.5" y="415" transform="rotate(-90 82.5 415)" text-anchor="middle" font-size="12" font-weight="bold">Fiscal técnico</text>
+<text x="97.5" y="415" transform="rotate(-90 97.5 415)" text-anchor="middle" font-size="12" font-weight="bold">requisitante</text>
+<rect x="70" y="490" width="2460" height="150" fill="#ffffff" stroke="#222"/>
+<text x="90.0" y="565" transform="rotate(-90 90.0 565)" text-anchor="middle" font-size="12" font-weight="bold">Fiscal administrativo</text>
+<polyline points="208,115 275,115" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="405,115 415,115 415,265 425,265" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="555,265 565,265 565,415 575,415" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="705,415 725,415" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="855,415 915,415" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="940,390 940,265 1025,265" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="946" y="380" font-size="12" fill="#b00020" text-anchor="start">Não</text>
+<polyline points="965,415 995,415 995,565 1025,565" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="971" y="407" font-size="12" fill="#b00020" text-anchor="start">Sim</text>
+<polyline points="1155,565 1215,565" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="1240,540 1240,265 1155,265" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="1246" y="530" font-size="12" fill="#b00020" text-anchor="start">Não</text>
+<polyline points="1265,565 1295,565 1295,415 1325,415" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="1271" y="557" font-size="12" fill="#b00020" text-anchor="start">Sim</text>
+<polyline points="1090,233 1090,205 640,205 640,383" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="1455,415 1465,415 1465,565 1475,565" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="1605,565 1615,565 1615,115 1625,115" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="1755,115 1765,115 1765,265 1775,265" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="1905,265 1915,265 1915,565 1925,565" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="2055,565 2115,565" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="2140,590 2140,624 1990,624 1990,597" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="2130" y="620" font-size="12" fill="#b00020" text-anchor="end">Não (pendência)</text>
+<polyline points="2165,565 2225,565" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="2171" y="557" font-size="12" fill="#b00020" text-anchor="start">Sim</text>
+<polyline points="2355,565 2422,565" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<circle cx="190" cy="115" r="18.0" fill="#e6f6e6" stroke="#2e7d32" stroke-width="1.8"/><text x="190" y="147.0" text-anchor="middle" font-size="12">OS/OFB necessária</text>
+<rect x="275" y="83" width="130" height="64" rx="9" fill="#e8f1ff" stroke="#1f4e99" stroke-width="1.6"/>
+<text x="340" y="119" text-anchor="middle" font-size="12">Emitir OS/OFB</text>
+<rect x="425" y="233" width="130" height="64" rx="9" fill="#e8f1ff" stroke="#1f4e99" stroke-width="1.6"/>
+<text x="490" y="269" text-anchor="middle" font-size="12">Entregar objeto</text>
+<rect x="575" y="383" width="130" height="64" rx="9" fill="#e8f1ff" stroke="#1f4e99" stroke-width="1.6"/>
+<text x="640" y="412" text-anchor="middle" font-size="12">Receber</text>
+<text x="640" y="426" text-anchor="middle" font-size="12">provisoriamente</text>
+<rect x="725" y="383" width="130" height="64" rx="9" fill="#e8f1ff" stroke="#1f4e99" stroke-width="1.6"/>
+<text x="790" y="419" text-anchor="middle" font-size="12">Avaliar qualidade</text>
+<polygon points="940,390.0 965.0,415 940,440.0 915.0,415" fill="#fff6d6" stroke="#8a6d00" stroke-width="1.6"/><text x="940" y="421" text-anchor="middle" font-size="20" font-weight="bold" fill="#8a6d00">×</text>
+<text x="940" y="454.0" text-anchor="middle" font-size="12">Conforme?</text>
+<rect x="1025" y="233" width="130" height="64" rx="9" fill="#e8f1ff" stroke="#1f4e99" stroke-width="1.6"/>
+<text x="1090" y="269" text-anchor="middle" font-size="12">Entregar correção</text>
+<rect x="1025" y="533" width="130" height="64" rx="9" fill="#e8f1ff" stroke="#1f4e99" stroke-width="1.6"/>
+<text x="1090" y="569" text-anchor="middle" font-size="12">Avaliar aderência</text>
+<polygon points="1240,540.0 1265.0,565 1240,590.0 1215.0,565" fill="#fff6d6" stroke="#8a6d00" stroke-width="1.6"/><text x="1240" y="571" text-anchor="middle" font-size="20" font-weight="bold" fill="#8a6d00">×</text>
+<text x="1240" y="604.0" text-anchor="middle" font-size="12">Aderente?</text>
+<rect x="1325" y="383" width="130" height="64" rx="9" fill="#e8f1ff" stroke="#1f4e99" stroke-width="1.6"/>
+<text x="1390" y="412" text-anchor="middle" font-size="12">Receber</text>
+<text x="1390" y="426" text-anchor="middle" font-size="12">definitivamente</text>
+<rect x="1475" y="533" width="130" height="64" rx="9" fill="#e8f1ff" stroke="#1f4e99" stroke-width="1.6"/>
+<text x="1540" y="562" text-anchor="middle" font-size="12">Verificar</text>
+<text x="1540" y="576" text-anchor="middle" font-size="12">glosa/sanção</text>
+<rect x="1625" y="83" width="130" height="64" rx="9" fill="#e8f1ff" stroke="#1f4e99" stroke-width="1.6"/>
+<text x="1690" y="112" text-anchor="middle" font-size="12">Autorizar</text>
+<text x="1690" y="126" text-anchor="middle" font-size="12">faturamento</text>
+<rect x="1775" y="233" width="130" height="64" rx="9" fill="#e8f1ff" stroke="#1f4e99" stroke-width="1.6"/>
+<text x="1840" y="262" text-anchor="middle" font-size="12">Registrar nota</text>
+<text x="1840" y="276" text-anchor="middle" font-size="12">fiscal</text>
+<rect x="1925" y="533" width="130" height="64" rx="9" fill="#e8f1ff" stroke="#1f4e99" stroke-width="1.6"/>
+<text x="1990" y="562" text-anchor="middle" font-size="12">Comprovar</text>
+<text x="1990" y="576" text-anchor="middle" font-size="12">regularidades</text>
+<polygon points="2140,540.0 2165.0,565 2140,590.0 2115.0,565" fill="#fff6d6" stroke="#8a6d00" stroke-width="1.6"/><text x="2140" y="571" text-anchor="middle" font-size="20" font-weight="bold" fill="#8a6d00">×</text>
+<text x="2140" y="532.0" text-anchor="middle" font-size="12">Regular?</text>
+<rect x="2225" y="533" width="130" height="64" rx="9" fill="#e8f1ff" stroke="#1f4e99" stroke-width="1.6"/>
+<text x="2290" y="562" text-anchor="middle" font-size="12">Registrar</text>
+<text x="2290" y="576" text-anchor="middle" font-size="12">pagamento</text>
+<circle cx="2440" cy="565" r="18.0" fill="#fde8e8" stroke="#b00020" stroke-width="3.5"/><text x="2440" y="597.0" text-anchor="middle" font-size="12">OS/OFB paga</text>
+</svg>
