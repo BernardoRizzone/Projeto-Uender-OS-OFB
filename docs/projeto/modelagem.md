@@ -1,7 +1,7 @@
 # Modelagem do OS/OFB — arquitetura, dados e fluxo
 
 > Derivada diretamente do código (`app.py`, `models.py`, `forms.py`, `config.py`). Se o código mudar, este arquivo deve mudar no mesmo PR (ver ADR-003).
-> Os diagramas estão em Mermaid (o GitHub renderiza). Para a entrega em Bizagi/Miro, redesenhe estes mesmos diagramas: BPMN para o fluxo da seção 3 e UML para as seções 1, 2 e 4.
+> Os diagramas desta página estão em Mermaid (o GitHub renderiza). Os diagramas formais BPMN e UML estão em `docs/projeto/diagramas/` (seção 6) e foram derivados do mesmo código.
 
 Referência: SOMMERVILLE, Ian. *Engenharia de software*. 10. ed. São Paulo: Pearson, 2018, cap. 5 (modelagem) e cap. 6 (projeto de arquitetura).
 
@@ -128,4 +128,31 @@ O perfil `admin` pode executar todas as transições.
 
 ## 5. Protótipo
 
-Os protótipos de tela são as próprias páginas Jinja2 em `templates/` (`login`, `dashboard`, `contracts`, `orders`, `order_detail`, `form`, `reports`, `audit`). Para a rubrica, capture as telas rodando o roteiro do README e salve em `docs/projeto/telas/`.
+Os protótipos de tela são as próprias páginas Jinja2 em `templates/` (`login`, `dashboard`, `contracts`, `orders`, `order_detail`, `form`, `reports`, `audit`). As capturas abaixo foram feitas com o sistema rodando localmente (dados de demonstração) e estão em `docs/projeto/telas/`.
+
+| Tela | Captura | Perfil |
+| :--- | :--- | :--- |
+| Login | ![Login](telas/01-login.png) | sem sessão |
+| Painel de execução | ![Painel](telas/02-painel.png) | admin |
+| Contratos | ![Contratos](telas/03-contratos.png) | gestor do contrato |
+| Emitir OS/OFB | ![Emitir OS/OFB](telas/04-nova-os.png) | gestor do contrato |
+| Lista de OS/OFB | ![Lista de OS/OFB](telas/05-lista-os.png) | gestor do contrato |
+| Detalhe da OS/OFB com trilha do processo (3 etapas) | ![Detalhe da OS](telas/06-detalhe-os.png) | fiscal técnico |
+| RBAC: perfil sem ação no estado atual | ![Sem ação disponível](telas/07-sem-acao-rbac.png) | contratada |
+| Relatórios | ![Relatórios](telas/08-relatorios.png) | gestor do contrato |
+| Trilha de auditoria | ![Auditoria](telas/09-auditoria.png) | admin |
+| Trocar senha | ![Trocar senha](telas/10-trocar-senha.png) | fiscal técnico |
+
+## 6. Diagramas formais (BPMN e UML)
+
+| Diagrama | Arquivo | Origem no código |
+| :--- | :--- | :--- |
+| BPMN 2.0 — fluxo da OS/OFB com raias por perfil | [`diagramas/fluxo-os-ofb.png`](diagramas/fluxo-os-ofb.png) (imagem) e [`diagramas/fluxo-os-ofb.bpmn`](diagramas/fluxo-os-ofb.bpmn) (editável no bpmn.io ou Bizagi) | tabela `TRANSITIONS` de `app.py` |
+| UML — diagrama de classes | [`diagramas/classes.png`](diagramas/classes.png) | `models.py` |
+| UML — diagrama de casos de uso | [`diagramas/casos-de-uso.png`](diagramas/casos-de-uso.png) | seção 4 e decoradores `@roles` de `app.py` |
+
+![Fluxo BPMN da OS/OFB](diagramas/fluxo-os-ofb.png)
+
+![Diagrama de classes](diagramas/classes.png)
+
+![Casos de uso](diagramas/casos-de-uso.png)

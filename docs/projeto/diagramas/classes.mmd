@@ -1,0 +1,51 @@
+classDiagram
+direction LR
+class User {
+  +int id
+  +string name
+  +string username
+  +string email
+  +string password_hash
+  +string role
+  +bool active
+  +set_password(senha)
+  +check_password(senha) bool
+}
+class Contract {
+  +int id
+  +string number
+  +string supplier
+  +text object
+  +decimal total_value
+  +date start_date
+  +date end_date
+}
+class ServiceOrder {
+  +int id
+  +string number
+  +string kind
+  +text description
+  +decimal value
+  +string status
+  +date due_date
+}
+class WorkflowEvent {
+  +int id
+  +string action
+  +string from_status
+  +string to_status
+  +text notes
+}
+class AuditLog {
+  +int id
+  +string action
+  +string entity
+  +int entity_id
+  +text detail
+  +string ip
+}
+Contract "1" --> "0..*" ServiceOrder : possui
+User "1" --> "0..*" ServiceOrder : emite (created_by)
+ServiceOrder "1" *-- "0..*" WorkflowEvent : histórico
+User "1" --> "0..*" WorkflowEvent : executa (actor)
+User "0..1" --> "0..*" AuditLog : gera (actor)
