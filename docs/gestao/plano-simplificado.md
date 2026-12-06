@@ -11,8 +11,8 @@ Entregável da Aula 10. Os artefatos detalhados estão em [`Kit_Artefatos_OS_OFB
 | 5 | Cronograma e marcos | A04 | Caminho crítico A → C → E → F, 8 dias úteis |
 | 6 | Responsáveis (RACI) | A06 | Projeto individual: papéis GP, Dev e QA; um A por entrega |
 | 7 | Quadro Kanban em uso | Aba Kanban; GitHub Projects (https://github.com/users/BernardoRizzone/projects/1) | WIP ≤ 2; atualizar a cada sessão |
-| 8 | Riscos com estratégia | A07 | 6 riscos, 4 de nível alto, cada um com dono e indicador |
-| 9 | Indicadores | A09 | Plano em horas (VP); VA e CR a apurar semanalmente (IDP e IDC) |
+| 8 | Riscos com estratégia | A07 | 6 riscos, 4 de nível alto, cada um com dono, indicador e situação atualizada em 06/12/2026 |
+| 9 | Indicadores | A09 | Valor agregado (VP, VA, CR, IDP e IDC) por semana; S1 apurada em 04/12/2026 |
 | 10 | Ferramenta justificada | Abaixo | Trello/GitHub Projects + Kit XLSX |
 
 ## Abordagem: híbrida
@@ -27,4 +27,4 @@ Marcos e governança fixos (3 iterações e defesa, calendário da disciplina) c
 PERT por atividade (A05) com 30% de contingência (Sommerville, p. 640). Total pontual de referência: 12 dias úteis; o cronograma de 8 dias de caminho crítico em A04 usa a duração mais provável por atividade e deve ser revisto a cada 2 a 3 semanas.
 
 ## Premissas desta versão
-As horas planejadas (A09), as durações e as estimativas O/M/P (A05) são propostas iniciais do GP e devem ser confirmadas por Bernardo. As datas de Iteração 1, 2 e 3 e da defesa dependem do calendário combinado com a turma.
+As horas planejadas (A09), as durações e as estimativas O/M/P (A05) formam a linha de base de 02/12/2026. O A04 compara essa linha de base com o realizado (atividades A a E concluídas em 02 e 03/12, antes do prazo). Repositório pronto até 07/12/2026 e defesa em 14/12/2026 às 08h; as datas das Iterações 1, 2 e 3 não foram divulgadas pelo professor.

@@ -5,18 +5,18 @@ Cada apresentação dura 15 a 20 minutos, com arguição individual. Responda se
 ## Pitch de 3 minutos
 1. **Problema:** fiscais de contrato não veem num só lugar o estado de cada OS/OFB antes de atestar e autorizar o faturamento.
 2. **Solução:** o OS/OFB conduz cada ordem por 12 estados, com perfis, evidência obrigatória, ciclo de correção e trilha de auditoria (`app.py`, `TRANSITIONS`).
-3. **Como construí:** Flask + SQLAlchemy + SQLite em camadas (ADR-001); branch e PR (`feature/trocar-senha`, PR #1 e #4); pytest no GitHub Actions (ADR-003).
-4. **Como gerenciei:** plano híbrido, A01–A12 no Kit, caminho crítico A → C → E → F, riscos com dono (A07).
-5. **O que ainda falta e o que aprendi:** testes do workflow, cobertura no pipeline, release v1.0.0 (Ficha 7); lições no A12.
+3. **Como construí:** Flask + SQLAlchemy + SQLite em camadas (ADR-001); toda mudança por branch e PR (PR #1 a #15); pytest no GitHub Actions com cobertura mínima de 70% (ADR-003 e ADR-004); BPMN, UML e mapa de requisitos em `docs/projeto/`.
+4. **Como gerenciei:** plano híbrido, A01–A12 no Kit, caminho crítico A → C → E → F (8 dias), riscos com dono e situação (A07), valor agregado (A09) e quadro Kanban no GitHub Projects.
+5. **O que entreguei, o que falta e o que aprendi:** testes do workflow, cobertura de 90% no pipeline, `/health` e release `v1.0.0` entregues (Ficha 7); faltam retomada por terceiro e `SECRET_KEY` obrigatória (issue #9); lições no A12.
 
 ## Mapa critério → onde está a evidência
 | # | Critério | Evidência |
 | :--- | :--- | :--- |
 | 1 | Jornada evidenciada | Fichas 1 e 3 |
-| 2 | Processo e requisitos | `docs/projeto/modelagem.md` (seção 3), `docs/projeto/requisitos.md` (histórias e MoSCoW), Ficha 7, Kanban |
-| 3 | Projeto do sistema | `docs/projeto/modelagem.md`, `models.py`, ADR-001 e 002 |
-| 4 | Ambiente, implementação e versionamento | Histórico Git, PR #1 e #4, `requirements.txt`, README |
-| 5 | Qualidade e testes | `tests/`, `testes.yml`, ADR-004, matriz da Ficha 3 |
+| 2 | Processo e requisitos | BPMN em `docs/projeto/diagramas/`, `docs/projeto/requisitos.md` (histórias e MoSCoW), mapa de requisitos, Ficha 7, Kanban |
+| 3 | Projeto do sistema | `docs/projeto/modelagem.md` (arquitetura, dados, UML de classes e casos de uso, 10 telas), `models.py`, ADR-001 e 002 |
+| 4 | Ambiente, implementação e versionamento | Histórico Git, PR #1 a #15, `requirements.txt`, README, teste em clone limpo (`handover.md`) |
+| 5 | Qualidade e testes | `tests/` (17 testes), `testes.yml` (cobertura 90%), ADR-004, matriz da Ficha 3, issues de defeitos |
 | 6 | Gerenciamento | Kit A01–A12, `plano-simplificado.md`, quadro Kanban |
 | 7 | Sustentação e encerramento | `plano-de-release.md`, `handover.md`, ADRs, A12 |
 | 8 | Apresentação e defesa | Este roteiro e Fichas 5 e 6 |
@@ -30,7 +30,7 @@ Exemplo: `test_senha_nao_fica_em_texto_puro` protege RF-01 (senha nunca em texto
 O modelo de dados e o workflow como tabela (`models.py`, `TRANSITIONS`): dados de produção dependem de nomes de estado e colunas. O banco em si é fácil de trocar pela `DATABASE_URL`, porque o ORM isola o SQL (ADR-001). Sommerville, cap. 6.
 
 **3. Que evidência mostra que a aplicação está operável agora?**
-README testado em clone limpo, `python app.py` sobe em `127.0.0.1:5000`, a rota `/health` responde `ok` (RF-16), login com os usuários de demonstração e o roteiro de 7 passos; Actions verde. *Antes de defender, execute isso e anote o resultado no `handover.md`.*
+README testado em clone limpo, `python app.py` sobe em `127.0.0.1:5000`, a rota `/health` responde `ok` (RF-16), login com os usuários de demonstração e o roteiro de 7 passos; Actions verde. Feito em 04/12/2026: clone limpo em 5 min 38 s, 17 testes verdes, `/health` ok (`handover.md`). Repita na véspera.
 
 **4. O que acontece se a implantação falhar no meio do processo?**
 Não há deploy automatizado: a aplicação roda do clone. Se a atualização falhar, volto ao código da tag anterior (`git checkout v<anterior>`) e restauro o `os_ofb.db.bak` copiado antes (plano de release, seção Rollback). Risco registrado como R1 (contingência: clone ensaiado e vídeo reserva). Sommerville, cap. 25.
@@ -61,8 +61,9 @@ README, `docs/release/handover.md` (mapa do repositório, como subir, como testa
 
 ## Perguntas prováveis além das 12
 - **"Qual foi a evolução do OS/OFB?"** Troca de senha pelo usuário (PR #1, `/change-password`, RF-04) e a verificação de saúde `/health` (RF-16, `tests/test_health.py`), ambas por branch e pull request com o pipeline verde; mais a prova do ciclo de correção e da autorização por perfil com testes (RF-08 e RF-09). Fundamentação: Sommerville, cap. 9 (evolução de software).
-- **"Por que o pipeline não mede cobertura se o README diz 70%?"** Porque a medição foi feita localmente; o ADR-004 corrige isso. Admita a lacuna e mostre a ação.
-- **"Por que há `.db` e `.pyc` no Git?"** Ausência de `.gitignore` desde o commit inicial; ação no A (higiene do repositório) e lição no A12.
+- **"O README dizia 70% de cobertura antes de haver medição no pipeline. Por quê?"** A medição era local. O ADR-004 e o PR #5 colocaram `--cov-fail-under=70` no workflow; hoje o pipeline mede 90%. Lição registrada no A12.
+- **"Por que o banco e os `.pyc` estavam no Git?"** Faltava `.gitignore` desde o commit inicial; corrigido no PR #5 (atividade A, commit `ac0881a`) e registrado como lição no A12.
 - **"Seu projeto é individual: como entende o RACI?"** Papéis acumulados (GP, Dev, QA); a matriz mostra qual papel responde (A) por cada entrega.
 - **"Qual a diferença entre marco e entregável?"** Marco é ponto de revisão; entregável é produto entregue ao cliente (Sommerville, 23.3).
-- **"Como calculou o caminho crítico?"** Somando durações dos caminhos da rede em A04: A → C → E → F = 2 + 4 + 1 + 1 = 8 dias, o mais longo.
+- **"Como calculou o caminho crítico?"** Somando durações dos caminhos da rede em A04: A → C → E → F = 2 + 4 + 1 + 1 = 8 dias, o mais longo (A → D → E → F = 7; A → B → E → F = 6).
+- **"O que dizem seus indicadores (A09)?"** Em 04/12, todo o trabalho de A a E estava pronto: VA = 37 h contra VP = 6 h da linha de base (IDP > 1, adiantado) e custo real de 12 h (IDC ≈ 3,1, abaixo do custo). A estimativa ficou pessimista, cerca de 3x acima do real, dentro da faixa do cone da incerteza (Sommerville, Fig. 23.9); a lição está no A12.
