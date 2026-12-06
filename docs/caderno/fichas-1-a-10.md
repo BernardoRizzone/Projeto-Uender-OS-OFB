@@ -9,7 +9,7 @@
 | **Repositório** | https://github.com/BernardoRizzone/Projeto-Uender-OS-OFB |
 | **Data** | 02/12/2026 |
 
-**Como ler este caderno.** Toda resposta aponta uma evidência no repositório (arquivo, commit, PR, teste). Onde a evidência ainda não existe, está escrito "ainda não existe" e há uma ação. O estado do repositório considerado é o de 02/12/2026: 5 commits em `master`, PRs #1 e #4, branch `feature/trocar-senha`, 9 testes pytest, workflow `testes.yml`, sem tags nem releases. Eu não tive acesso às execuções do GitHub Actions nem às issues; confirme essas duas evidências antes de entregar.
+**Como ler este caderno.** Toda resposta aponta uma evidência no repositório (arquivo, commit, PR, teste). Onde a evidência ainda não existe, está escrito "ainda não existe" e há uma ação. O estado do repositório considerado é o de 04/12/2026: `master` com a release `v1.0.0`, PRs #1, #4, #5, #6, #7, #11, #12 e #13, 17 testes pytest com cobertura de 90% no pipeline (`testes.yml`, mínimo 70%), quadro Kanban no GitHub Projects e issues de defeitos registradas.
 
 Referências: SOMMERVILLE, Ian. *Engenharia de software*. 10. ed. São Paulo: Pearson, 2018. PRESSMAN, Roger S.; MAXIM, Bruce R. *Engenharia de software: uma abordagem profissional*. 9. ed. Porto Alegre: AMGH, 2021. Capítulos indicativos; confira o sumário do seu exemplar.
 
@@ -41,7 +41,7 @@ Escala: 0 = não consigo explicar; 1 = explico com ajuda; 2 = aplico no projeto;
 
 | Dimensão | 0 | 1 | 2 | 3 | Evidência ou ação de melhoria |
 | :--- | :-: | :-: | :-: | :-: | :--- |
-| **Método e processo** | [ ] | [x] | [ ] | [ ] | Fluxo OS/OFB implementado; falta BPMN e justificativa do processo com Sommerville cap. 2–3 |
+| **Método e processo** | [ ] | [x] | [ ] | [ ] | Fluxo OS/OFB implementado; BPMN em `docs/projeto/diagramas/fluxo-os-ofb.bpmn` (imagem `.png`) |
 | **Requisitos e rastreabilidade** | [ ] | [x] | [ ] | [ ] | Matriz da Ficha 3 criada agora; falta backlog MoSCoW e histórias |
 | **Projeto e arquitetura** | [ ] | [ ] | [x] | [ ] | `models.py` e camadas; ADR-001/002 escritas; subir para 3 ao defender com Sommerville cap. 6 |
 | **Implementação e Git** | [ ] | [ ] | [x] | [ ] | Branch + PR usados; falta `.gitignore`, commits menores |
@@ -79,13 +79,13 @@ Escala: 0 = não consigo explicar; 1 = explico com ajuda; 2 = aplico no projeto;
 | Critério | Atende | Parcial | Não atende | Evidência ou lacuna |
 | :--- | :-: | :-: | :-: | :--- |
 | **Clonar e executar sem apoio oral** | [ ] | [x] | [ ] | README tem venv, `pip install` e `python app.py`; não descreve `DATABASE_URL`; banco versionado traz estado antigo |
-| **Arquitetura e decisões documentadas** | [ ] | [x] | [ ] | ADR-001 a 004 e `docs/projeto/modelagem.md` estão nesta entrega; ainda não estão no repositório até o commit |
+| **Arquitetura e decisões documentadas** | [ ] | [x] | [ ] | ADR-001 a 004 em `docs/adr/` e `docs/projeto/modelagem.md` (com BPMN, UML e telas), mesclados na `master` |
 | **Suíte automatizada verde** | [ ] | [x] | [ ] | 9 testes; última execução não verificada por mim; sem teste do workflow |
 | **Pipeline executado a cada push** | [x] | [ ] | [ ] | `testes.yml` em push e PR para `main`/`master` |
 | **Configuração separada do código** | [ ] | [x] | [ ] | `config.py` lê variáveis de ambiente, mas `SECRET_KEY` tem valor padrão e as senhas de seed estão em `app.py`; não há `.env.example` |
 | **Release identificável e rastreável** | [ ] | [ ] | [x] | Nenhuma tag nem release no repositório |
 | **Log e verificação de saúde** | [ ] | [x] | [ ] | `AuditLog` registra ações de negócio e a rota `/health` verifica aplicação e banco (RF-16, `tests/test_health.py`); ainda não há log de aplicação |
-| **Plano de manutenção e handover** | [ ] | [x] | [ ] | `docs/release/handover.md` escrito nesta entrega; ainda não testado por outra pessoa |
+| **Plano de manutenção e handover** | [ ] | [x] | [ ] | `docs/release/handover.md`; testado pelo autor em clone limpo (04/12/2026, 5 min 38 s); teste por terceiro não realizado |
 
 * **Risco de sustentação mais crítico:** não existir release rastreável, com banco e artefatos gerados misturados ao código, de modo que outra pessoa não reproduz o estado entregue.
 * **Menor ação capaz de reduzir esse risco:** `.gitignore`, retirar `os_ofb.db`, `.pyc` e `.coverage` do Git, criar `.env.example` e publicar a tag `v1.0.0`.
@@ -149,7 +149,7 @@ Texto completo em [`docs/adr/ADR-002-workflow-e-rbac-por-tabela-de-transicoes.md
 | :--- | :--- | :--- | :--- |
 | **EXEMPLO — Versão e tag** | *v1.0.0 marcada no Git após a suíte verde* | *líder técnico da equipe* | *tag publicada no repositório* |
 | **Ambiente de publicação** | Execução local a partir do clone (`python app.py`, servidor de desenvolvimento do Flask); não há deploy em nuvem | Bernardo | README |
-| **Versão e tag da release** | `v1.0.0` (ainda não criada) | Bernardo | Aba Releases do GitHub |
+| **Versão e tag da release** | `v1.0.0` (publicada na aba Releases do GitHub) | Bernardo | Aba Releases do GitHub |
 | **Configurações e segredos** | `SECRET_KEY`, `DATABASE_URL`, `COOKIE_SECURE` por variável de ambiente; senhas de demonstração no seed | Bernardo | `config.py`, `.env.example` |
 | **Banco e dados iniciais** | `seed()` cria tabelas, 6 usuários e o contrato CT-001/2026 se o banco estiver vazio | Bernardo | `app.py` |
 | **Pipeline de implantação** | Não existe; só CI de testes (fora do escopo) | Bernardo | `.github/workflows/testes.yml` |

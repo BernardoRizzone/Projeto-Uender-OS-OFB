@@ -2,7 +2,9 @@
 
 Levantados a partir do comportamento do código em 02/12/2026 (`app.py`, `forms.py`, `models.py`) e do roteiro de demonstração do README. Os IDs RF-01 a RF-09 são os mesmos da matriz de rastreabilidade (Ficha 3). A coluna Prioridade é a do **Ciclo 2** para o que ainda falta provar: o que já está implementado é "M" porque sustenta o MVP.
 
-Referência: SOMMERVILLE (2018), cap. 4 — Engenharia de requisitos (requisitos funcionais e não funcionais, gestão e priorização). O mapa visual deve ser refeito no Miro a partir desta lista.
+Referência: SOMMERVILLE (2018), cap. 4 — Engenharia de requisitos (requisitos funcionais e não funcionais, gestão e priorização). O mapa visual está em [`diagramas/mapa-requisitos.png`](diagramas/mapa-requisitos.png) (agrupado por tema, com MoSCoW e situação dos testes); a imagem pode ser colocada em um quadro do Miro.
+
+![Mapa de requisitos](diagramas/mapa-requisitos.png)
 
 ## Requisitos funcionais
 
