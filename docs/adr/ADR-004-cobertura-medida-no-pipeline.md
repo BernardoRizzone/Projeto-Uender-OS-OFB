@@ -1,6 +1,6 @@
 # ADR-004 — Cobertura medida no pipeline com mínimo de 70%
 
-**Status:** Proposta · **Data:** 02/12/2026
+**Status:** Aceita · **Data:** 02/12/2026 · **Aceita em:** 02/12/2026 (PR #5 mesclado)
 **Proprietário:** Bernardo Rizzone Sousa Vale de Araujo
 
 ## Contexto
@@ -28,3 +28,4 @@ Execução verde no Actions mostrando a tabela de cobertura; teste de falha for�
 
 ## Changelog
 - 0.1 (02/12/2026, Bernardo): proposta. Passa a **Aceita** após merge do PR que altera o workflow.
+- 1.0 (02/12/2026, Bernardo): **Aceita** com o merge do PR #5; `testes.yml` usa `--cov-fail-under=70` e o pipeline mede 90%.
