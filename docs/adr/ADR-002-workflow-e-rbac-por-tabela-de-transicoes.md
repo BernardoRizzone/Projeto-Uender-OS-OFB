@@ -38,3 +38,4 @@ Testes automatizados: (a) OS não conforme vai a `demanda_correcao` e só volta 
 
 ## Changelog
 - 0.1 (02/12/2026, Bernardo): versão inicial.
+- Nota de 06/12/2026 (Bernardo): a consequência "Hoje não há teste das transições" foi resolvida por `tests/test_workflow.py` (PR #5). O texto acima foi mantido porque ADR aceita é imutável (AWS, 2022).

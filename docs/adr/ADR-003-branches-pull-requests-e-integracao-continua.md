@@ -34,3 +34,4 @@ Aba Actions do GitHub com execução verde a cada PR; lista de PRs fechados; pro
 
 ## Changelog
 - 0.1 (02/12/2026, Bernardo): versão inicial.
+- Nota de 06/12/2026 (Bernardo): a consequência "Hoje o pipeline não mede cobertura" foi resolvida pelo ADR-004 (PR #5). O texto acima foi mantido porque ADR aceita é imutável (AWS, 2022).
