@@ -2,16 +2,18 @@
 
 Base: Ficha 8 (Caderno de Dinâmicas) e Sommerville (2018), cap. 25 — Gerenciamento de configuração (25.4, lançamentos) e cap. 9 — Evolução de software.
 
-## Estado atual (02/12/2026)
-Sem tags nem releases. 5 commits em `master`, PR #1 e #4 mesclados. O que está no Git hoje é a base mais troca de senha, 9 testes e o workflow.
+## Estado atual (06/12/2026)
+Release `v1.0.0` publicada (tag e GitHub Release na `master`). Pull requests #1, #4 a #7 e #11 a #16 mesclados; 17 testes pytest verdes no GitHub Actions com cobertura de 90% (mínimo 70%).
+
+*Ponto de partida (02/12/2026): sem tags nem releases, 5 commits em `master`, PR #1 e #4 mesclados, 9 testes e o workflow sem cobertura.*
 
 ## Pré-requisitos (checklist de release)
-- [ ] PR com `.gitignore`, `.env.example`, workflow com cobertura e `tests/test_workflow.py` mesclado
-- [ ] `os_ofb.db`, `__pycache__/` e `.coverage` removidos do Git (`git rm -r --cached`)
-- [ ] Actions verde na última alteração de `master`, com cobertura ≥ 70%
-- [ ] README testado em clone limpo (registrar no `handover.md`)
-- [ ] Kit A01–A12 e Fichas versionados em `docs/`
-- [ ] Defeitos conhecidos registrados como issues
+- [x] PR com `.gitignore`, `.env.example`, workflow com cobertura e `tests/test_workflow.py` mesclado (PR #5)
+- [x] `os_ofb.db`, `__pycache__/` e `.coverage` removidos do Git (commit `ac0881a`, PR #5)
+- [x] Actions verde na última alteração de `master`, com cobertura ≥ 70% (90%)
+- [x] README testado em clone limpo (04/12/2026, 5 min 38 s, registrado no `handover.md`)
+- [x] Kit A01–A12 e Fichas versionados em `docs/`
+- [x] Defeitos conhecidos registrados como issues (#2, #3, #8, #9 e #10)
 
 ## Passos de publicação
 ```bash
@@ -57,7 +59,7 @@ No GitHub: **Releases → Draft a new release → tag v1.0.0** e colar as notas 
 4. Se o esquema mudou, restaurar `os_ofb.db.bak` (não há migrações automáticas).
 
 ## Critério para declarar a release disponível
-Tag publicada, Release com notas, Actions verde, cobertura medida, README seguido por outra pessoa em clone limpo sem apoio oral.
+Tag publicada, Release com notas, Actions verde, cobertura medida, README seguido em clone limpo sem apoio oral. Situação: atendido, exceto que o clone limpo foi feito pelo próprio autor; a retomada por outra pessoa segue pendente (A11).
 
 ## Responsável
 Bernardo Rizzone Sousa Vale de Araujo.
