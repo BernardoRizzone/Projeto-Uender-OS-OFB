@@ -148,6 +148,7 @@ Os protótipos de tela são as próprias páginas Jinja2 em `templates/` (`login
 | Diagrama | Arquivo | Origem no código |
 | :--- | :--- | :--- |
 | BPMN 2.0 — fluxo da OS/OFB com raias por perfil | [`diagramas/fluxo-os-ofb.png`](diagramas/fluxo-os-ofb.png) (imagem) e [`diagramas/fluxo-os-ofb.bpmn`](diagramas/fluxo-os-ofb.bpmn) (editável no bpmn.io ou Bizagi) | tabela `TRANSITIONS` de `app.py` |
+| Mapa de requisitos (RF/RNF por tema, MoSCoW e testes) | [`diagramas/mapa-requisitos.png`](diagramas/mapa-requisitos.png) | [`requisitos.md`](requisitos.md) |
 | UML — diagrama de classes | [`diagramas/classes.png`](diagramas/classes.png) | `models.py` |
 | UML — diagrama de casos de uso | [`diagramas/casos-de-uso.png`](diagramas/casos-de-uso.png) | seção 4 e decoradores `@roles` de `app.py` |
 
